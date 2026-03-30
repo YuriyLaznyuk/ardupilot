@@ -73,7 +73,7 @@ const AP_Param::GroupInfo AP_VideoTX::var_info[] = {
     // @DisplayName: Video Transmitter Max Power Level
     // @Description: Video Transmitter Maximum Power Level. Different VTXs support different power levels, this prevents the power aux switch from requesting too high a power level. The switch supports 6 power levels and the selected power will be a subdivision between 0 and this setting.
     // @Range: 25 1000
-    AP_GROUPINFO("MAX_POWER", 7, AP_VideoTX, _max_power_mw, 2500),
+    AP_GROUPINFO("MAX_POWER", 7, AP_VideoTX, _max_power_mw, 800),
 
     AP_GROUPEND
 };
@@ -109,14 +109,14 @@ const uint16_t AP_VideoTX::VIDEO_CHANNELS[AP_VideoTX::MAX_BANDS][VTX_MAX_CHANNEL
 // so these are marked as level + 0x10 and will be switched if a dbm message proves it
 AP_VideoTX::PowerLevel AP_VideoTX::_power_levels[VTX_MAX_POWER_LEVELS] = {
     // level, mw, dbm, dac
-    { 0xFF,  0,    0, 0    }, // only in SA 2.1
+    { 0xFF,  25,  14, 0  }, // only in SA 2.1   
     { 0,    25,   14, 7    },
-    { 0x11, 25,  14, 0xFF  }, // only in SA 2.1
-    { 1,    200,  23, 16   },
-    { 0x12, 500,  27, 0xFF }, // only in SA 2.1
-    { 2,    500,  27, 25   },
-    { 0x12, 600,  28, 0xFF }, // Tramp lies above power levels and always returns 25/100/200/400/600
-    { 3,    800,  29, 40   },
+    { 0x11, 25,  18, 0xFF  }, // only in SA 2.1
+    { 1,    80,  23, 16   },
+    { 0x12, 200,  25, 0xFF }, // only in SA 2.1
+    { 2,    250,  27, 25   },
+    { 0x12, 1000,  30, 0xFF }, // Tramp lies above power levels and always returns 25/100/200/400/600
+    { 3,    1100,  33, 40   },
     { 0x13, 2500, 34, 0xFF }, // only in SA 2.1 
     { 0xFF, 0,    0,  0XFF, PowerActive::Inactive }  // slot reserved for a custom power level
 };
